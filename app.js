@@ -9,12 +9,14 @@ const opts=(s,all,a)=>{s.append(new Option(all,''));a.forEach(([v,t])=>s.append(
 opts($('fd'),'全部學位',['碩士','博士'].map(d=>[d,d]));
 opts($('fy'),'全部學年度',uniq(S.map(s=>s.year)).map(y=>[y,y+' 學年度']));
 opts($('fc'),'共同指導',[['*','有共同指導'],['-','無共同指導紀錄'],...uniq(S.map(s=>s.co).filter(Boolean)).map(c=>[c,c])]);
+const ST=['國圖論文系統已驗證','國圖開放資料已驗證','其他書目佐證','僅研究室網頁'];
+opts($('fs'),'全部驗證狀態',ST.map(t=>[t,`${t}（${S.filter(s=>s.status===t).length}）`]));
 const known=s=>s.title!=='公開資料未查得';
-const active=()=>$('q').value.trim()||$('fd').value||$('fy').value||$('fc').value;
+const active=()=>$('q').value.trim()||$('fd').value||$('fy').value||$('fc').value||$('fs').value;
 
 function apply(){
- const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),d=$('fd').value,y=$('fy').value,c=$('fc').value;
- hit=S.filter(s=>q.every(w=>(s.name+' '+(known(s)?s.title:'')).toLowerCase().includes(w))&&(!d||s.degree===d)&&(!y||s.year==y)&&(!c||(c==='*'?s.co:c==='-'?!s.co:s.co===c)));
+ const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),d=$('fd').value,y=$('fy').value,c=$('fc').value,st=$('fs').value;
+ hit=S.filter(s=>q.every(w=>(s.name+' '+(known(s)?s.title:'')).toLowerCase().includes(w))&&(!d||s.degree===d)&&(!y||s.year==y)&&(!st||s.status===st)&&(!c||(c==='*'?s.co:c==='-'?!s.co:s.co===c)));
  $('count').textContent=`${active()?'符合':'共'} ${hit.length} 筆／${uniq(hit.map(s=>s.name)).length} 人`;
  $('clear').hidden=!active();document.querySelectorAll('.empty').forEach(e=>e.hidden=hit.length>0);
  closed.clear();draw();home();list();
@@ -28,7 +30,7 @@ function draw(){
  const path=d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);lines.append(p)};
  const root=(x,y,w,h)=>{const b=put('root','root',x,y,w,h);b.append(el('b','','陳威戎'),el('small','','國立宜蘭大學第七任校長'));b.onclick=president};
  const year=(y,ss,x,t,w,h)=>{const b=put('y'+y,'yr'+(ss.length?'':' none'),x,t,w,h),o=!closed.has(y);b.append(el('span','',y+' 學年度'));
-  if(ss.length){b.append(el('small','',`${ss.length} 筆 ${o?'−':'＋'}`));b.setAttribute('aria-expanded',o);b.onclick=()=>toggle(y)}else{b.append(el('small','','查無'));b.setAttribute('aria-disabled','true');b.title='可能是論文尚未上架'}};
+  if(ss.length){b.append(el('small','',`${ss.length} 筆 ${o?'−':'＋'}`));b.setAttribute('aria-expanded',o);b.onclick=()=>toggle(y)}else{b.append(el('small','','查無'));b.setAttribute('aria-disabled','true');b.title='國圖論文系統查無紀錄'}};
  const stu=(s,x,y,w,h)=>{const b=put('s'+s.id,'st'+(s.degree==='博士'?' phd':''),x,y,w,h);b.append(el('b','',s.name));if(s.co)b.append(el('small','','共同 '+s.co));b.append(el('span','g',s.degree));b.setAttribute('aria-label',`${s.name}，${s.year} 學年度${s.degree}${s.co?'，共同指導 '+s.co:''}`);b.onclick=()=>detail(s)};
  const Y=years();
  if(narrow()){
@@ -80,22 +82,22 @@ stage.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;co
 $('zi').onclick=()=>zoom(1.25);$('zo').onclick=()=>zoom(.8);$('fit').onclick=fit;
 $('exp').onclick=()=>{closed.clear();draw();home()};$('col').onclick=()=>{closed=new Set(hit.map(s=>s.year));draw();home()};
 
-function list(){$('rows').replaceChildren(...hit.map(s=>{const li=el('li'),b=el('button',s.degree==='博士'?'phd':'');b.type='button';b.append(el('span','y',s.year+' 學年度'),el('span','n1',s.name),el('span','d',s.degree),el('span','t'+(known(s)?'':' miss'),known(s)?s.title:'題目未查得'),el('span','c',s.co?'共同指導 '+s.co:''));b.onclick=()=>detail(s);li.append(b);return li}))}
+function list(){$('rows').replaceChildren(...hit.map(s=>{const li=el('li'),b=el('button',s.degree==='博士'?'phd':'');b.type='button';b.append(el('span','y',s.year+' 學年度'),el('span','n1',s.name),el('span','d',s.degree),el('span','t'+(known(s)?'':' miss'),known(s)?s.title:'題目未查得'),el('span','c',s.co?'共同指導 '+s.co:''),el('span','v',s.status));b.onclick=()=>detail(s);li.append(b);return li}))}
 const link=(u,t)=>{const a=el('a','',t||u);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
 function show(title,items,extra){const h=el('h2','',title);h.id='dt';const dl=el('dl');items.forEach(([k,...x])=>{const d=el('dd');d.append(...x);dl.append(el('dt','',k),d)});$('db').replaceChildren(h,...(extra||[]),dl);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function detail(s){
  const mates=S.filter(o=>o.name===s.name&&o.id!==s.id).map(o=>{const b=el('button','jump',`查看${o.degree}紀錄（${o.year} 學年度）`);b.type='button';b.onclick=()=>{detail(o);$('x').focus()};return b});
  const note=s.note?s.note.split(/(https?:\/\/[^\s）]+)/).map(p=>/^https?:/.test(p)?link(p):p):['無'];
- show(s.name,[['畢業學年度',s.year+' 學年度'],['學位',s.degree],['學校',s.school],['系所',s.dept],['論文題目',s.title],['指導教授','陳威戎'],['共同指導教授',s.co||'無紀錄'],['來源',link(s.url,s.url.includes('hdl.handle')?'開啟國家圖書館論文頁':'開啟研究室頁面'),el('br'),s.source],['備註',...note]],mates)}
-function president(){show('陳威戎',[['現職','國立宜蘭大學第七任校長（2024-08-01 就任）'],['教職','生物技術與動物科學系特聘教授，2005 年 2 月起任教'],['指導紀錄','碩士 50 筆、博士 2 筆，合計 51 人'],['師承','碩、博士指導教授都沒有查到公開佐證'],['來源',link('https://www.niu.edu.tw/p/412-1000-5905.php','校長簡歷'),el('br'),link('https://www.niu.edu.tw/p/406-1000-58551,r43.php','就任新聞')]])}
+ show(s.name,[['畢業學年度',s.year+' 學年度'],['學位',s.degree],['學校',s.school],['系所',s.dept],['論文題目',s.title],['指導教授',s.adv],['共同指導教授',s.co||'無紀錄'],['驗證狀態',s.status+'（2026-12-26 查核）',el('br'),link(s.url,'開啟國家圖書館論文頁')],['其他佐證',s.evurl?link(s.evurl,s.ev):'無'],['備註',...note]],mates)}
+function president(){show('陳威戎',[['現職','國立宜蘭大學第七任校長（2024-08-01 就任）'],['教職','生物技術與動物科學系特聘教授，2005 年 2 月起任教'],['指導紀錄','碩士 54 筆、博士 3 筆，合計 56 人，全部經國家圖書館論文系統驗證'],['師承','碩、博士指導教授都沒有查到公開佐證'],['來源',link('https://www.niu.edu.tw/p/412-1000-5905.php','校長簡歷'),el('br'),link('https://www.niu.edu.tw/p/406-1000-58551,r43.php','就任新聞')]])}
 $('x').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)dlg.close()}});
 
 const tabs=['tree','list','notes'];
 function tab(n,f){view=n;tabs.forEach(t=>{const b=$('t-'+t),on=t===n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(t).hidden=!on;if(on&&f)b.focus()});if(n==='tree'&&!moved)home()}
 tabs.forEach((t,i)=>{$('t-'+t).onclick=()=>tab(t);$('t-'+t).onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?2:0;if(d)tab(tabs[(i+d)%3],true)}});
 const leave=()=>{if(view==='notes')tab('tree')};
-$('q').oninput=()=>{leave();apply()};['fd','fy','fc'].forEach(i=>$(i).onchange=()=>{leave();apply()});
-$('clear').onclick=()=>{['q','fd','fy','fc'].forEach(i=>$(i).value='');apply();$('q').focus()};
+$('q').oninput=()=>{leave();apply()};['fd','fy','fc','fs'].forEach(i=>$(i).onchange=()=>{leave();apply()});
+$('clear').onclick=()=>{['q','fd','fy','fc','fs'].forEach(i=>$(i).value='');apply();$('q').focus()};
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
 const dark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches,label=()=>{$('theme').textContent=dark()?'淺色':'深色'};
 try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch{}

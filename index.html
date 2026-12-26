@@ -10,7 +10,7 @@
  <button id="theme" type="button" aria-label="切換深淺色">深色</button></div>
  <div class="tools" role="search">
   <input id="q" type="search" placeholder="搜尋姓名或論文題目" aria-label="搜尋姓名或論文題目" autocomplete="off">
-  <select id="fd" aria-label="依學位篩選"></select><select id="fy" aria-label="依畢業學年度篩選"></select><select id="fc" aria-label="依共同指導教授篩選"></select>
+  <select id="fd" aria-label="依學位篩選"></select><select id="fy" aria-label="依畢業學年度篩選"></select><select id="fc" aria-label="依共同指導教授篩選"></select><select id="fs" aria-label="依驗證狀態篩選"></select>
  </div>
  <div class="bar"><div class="tabs" role="tablist" aria-label="檢視方式">
   <button role="tab" id="t-tree" aria-controls="tree" type="button">族譜</button><button role="tab" id="t-list" aria-controls="list" type="button">列表</button><button role="tab" id="t-notes" aria-controls="notes" type="button">說明</button></div>
@@ -28,22 +28,31 @@
 <section id="list" role="tabpanel" aria-labelledby="t-list" hidden><ul id="rows"></ul><p class="empty" hidden>沒有符合條件的紀錄。請換個關鍵字，或清除條件。</p></section>
 <section id="notes" role="tabpanel" aria-labelledby="t-notes" tabindex="0" hidden><div class="prose">
  <h2>收錄範圍</h2>
- <p>共 52 筆學位（碩士 50、博士 2），合計 51 人，蔡維真的碩士與博士都由陳威戎指導。涵蓋 2005 年 2 月到宜大任教至今，最早 95、最晚 113 學年度畢業。</p><p>整理日期：2026-12-26。名單依公開資料整理，並非校方發布。</p>
+ <p>共 57 筆學位（碩士 54、博士 3），合計 56 人，蔡維真的碩士與博士都由陳威戎指導。涵蓋 2005 年 2 月到宜大任教至今，最早 95、最晚 115 學年度畢業。</p><p>整理日期：2026-12-26。名單依公開資料整理，並非校方發布。</p>
+ <h2>國家圖書館驗證</h2>
+ <p>2026-12-26 在國家圖書館「臺灣博碩士論文知識加值系統」以指導教授「陳威戎」精準查詢，不限年度，共 57 筆。每筆都開啟論文頁，核對作者、學年度、學位、校系所、題目與指導教授。</p><ul>
+ <li>國圖論文系統已驗證：57 筆</li><li>國圖開放資料已驗證、其他書目佐證、僅研究室網頁：各 0 筆</li>
+ <li>95–101 學年度原有的 20 筆，另以作者姓名加「國立宜蘭大學」反查，指導教授欄都有陳威戎。周宏達、李俊宏各有一筆別系的同名論文，指導教授不同，已排除。</li></ul>
+ <h2>這次的變動</h2><ul>
+ <li>新增 5 筆：黃銳堯（97）、陳彥銘（99）、胡子揚（99）、林詩穎（115）、洪亦秉（115，博士）。</li>
+ <li>更正 2 筆：潘薇如補上共同指導陳怡伶；蔡維真博士的系所改為生物技術與動物科學系博士班。</li>
+ <li>95–101 學年度原有的 20 筆都補上系所，並補齊 19 筆原本查不到的題目。</li></ul>
+ <h2>同名同姓的判斷</h2>
+ <p>57 筆都是國立宜蘭大學論文。其中 54 筆屬生物技術與動物科學系、生物技術研究所或生物資源學院，與陳威戎任教的領域相符。</p>
+ <p>黃銳堯、陳彥銘、胡子揚屬機械與機電工程學系，由王金燦與陳威戎共同指導，題目都是微生物燃料電池。王金燦與 Wei-Jung Chen 合著的<a href="https://doi.org/10.1016/j.ijhydene.2010.01.038">2010 年</a>與<a href="https://doi.org/10.1016/j.ijhydene.2013.01.010">2013 年</a>同題材論文，在 OpenAlex 登錄的單位分別是宜大生物技術研究所、生物技術與動物科學系，因此判定為同一人。胡子揚沒有找到合著論文，是依相同的指導教授組合、題材與實驗菌株推定。</p>
  <h2>資料缺口</h2><ul>
- <li>93–101 學年度只有研究室頁面可查，可能漏列，外校共同指導也無法全面比對。93、94 學年度未見畢業生。</li>
- <li>111、114 學年度查無紀錄，可能是論文尚未上架。115 學年度資料尚未發布。</li>
- <li>95–101 學年度有 19 筆查不到論文題目，來源也未逐筆載明系所。</li>
- <li>陳綉琪的題目僅見搜尋摘要，未能開啟原頁。</li>
- <li>國家圖書館網站需要圖形驗證碼，無法核對即時總數。</li></ul>
+ <li>國圖只收錄已送存的論文，未送存或尚未上架的查不到。93、94、111、114 學年度查無紀錄。</li>
+ <li>林詩穎、陳彥銘的口試日期與畢業學年度在國圖著錄中不一致，學年度照國圖原著錄。</li></ul>
  <h2>待確認，未計入</h2><ul>
- <li>江育同：研究室頁面列為博士班，與陳銘正共同指導，未見畢業紀錄。</li>
+ <li>江育同：研究室頁面列為博士班，與陳銘正共同指導。國圖查無其宜大論文。</li>
  <li>陳明芯：曾列博士班一年級（休學），僅計入已完成的碩士。</li></ul>
  <h2>師承與第二代</h2>
  <p>陳威戎的博士學位來自台大醫學院生物化學暨分子生物學研究所，碩士來自台大農業化學研究所。兩者的指導教授都沒有查到公開佐證。</p>
- <p>以 51 位學生姓名比對 102–114 學年度全國論文的指導教授欄，只出現領域不符的同名者，因此未列第二代。</p>
+ <p>先前以原名單 51 位學生姓名比對 102–114 學年度全國論文的指導教授欄，只出現領域不符的同名者，因此未列第二代。新增的 5 位尚未完整比對。</p>
  <h2>來源</h2><ul>
- <li><a href="https://data.gov.tw/dataset/14024">國家圖書館博碩士論文開放資料</a>：102–114 學年度，32 筆</li>
- <li><a href="https://bas.niu.edu.tw/p/404-1053-25252.php?Lang=zh-tw">宜大蛋白質體研究室頁面</a>（2019-08-13）：95–101 學年度，20 筆</li>
+ <li><a href="https://ndltd.ncl.edu.tw/">國家圖書館臺灣博碩士論文知識加值系統</a>：57 筆，各筆永久網址列在詳細資料與 CSV</li>
+ <li><a href="https://data.gov.tw/dataset/14024">國家圖書館博碩士論文開放資料</a>：102–113 學年度 32 筆的第二佐證</li>
+ <li><a href="https://bas.niu.edu.tw/p/404-1053-25252.php?Lang=zh-tw">宜大蛋白質體研究室頁面</a>（2019-08-13）：95–101 學年度 20 筆的第二佐證</li>
  <li><a href="https://www.niu.edu.tw/p/412-1000-5905.php">校長簡歷</a>、<a href="https://www.niu.edu.tw/p/406-1000-58551,r43.php">就任新聞</a>、<a href="https://www.niu.edu.tw/p/406-1000-76479,r43.php">2026-11-26 校方新聞</a></li></ul>
 </div></section>
 </main>
