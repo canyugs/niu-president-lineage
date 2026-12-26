@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<title>宜蘭大學校長陳威戎指導研究生族譜</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+ <div class="head"><h1>宜蘭大學校長陳威戎<span>指導研究生族譜</span></h1>
+ <button id="theme" type="button" aria-label="切換深淺色">深色</button></div>
+ <div class="tools" role="search">
+  <input id="q" type="search" placeholder="搜尋姓名或論文題目" aria-label="搜尋姓名或論文題目" autocomplete="off">
+  <select id="fd" aria-label="依學位篩選"></select><select id="fy" aria-label="依畢業學年度篩選"></select><select id="fc" aria-label="依共同指導教授篩選"></select>
+ </div>
+ <div class="bar"><div class="tabs" role="tablist" aria-label="檢視方式">
+  <button role="tab" id="t-tree" aria-controls="tree" type="button">族譜</button><button role="tab" id="t-list" aria-controls="list" type="button">列表</button><button role="tab" id="t-notes" aria-controls="notes" type="button">說明</button></div>
+  <p id="count" role="status"></p><button id="clear" type="button" hidden>清除條件</button>
+  <a class="csv" href="niu-president-students.csv" download="宜蘭大學校長陳威戎指導研究生.csv">下載 CSV</a></div>
+</header>
+<main>
+<section id="tree" role="tabpanel" aria-labelledby="t-tree">
+ <div id="stage" tabindex="0" role="group" aria-label="族譜圖。方向鍵移動，加減鍵縮放，0 回到全圖，Tab 進入節點">
+  <div id="world"><svg id="lines" aria-hidden="true"></svg><div id="nodes"></div></div>
+ </div>
+ <div class="ctl" role="group" aria-label="圖面控制"><button id="zi" type="button" aria-label="放大">＋</button><button id="zo" type="button" aria-label="縮小">－</button><button id="fit" type="button">全圖</button><button id="exp" type="button">全部展開</button><button id="col" type="button">全部收合</button></div>
+ <p class="empty" hidden>沒有符合條件的紀錄。請換個關鍵字，或清除條件。</p>
+</section>
+<section id="list" role="tabpanel" aria-labelledby="t-list" hidden><ul id="rows"></ul><p class="empty" hidden>沒有符合條件的紀錄。請換個關鍵字，或清除條件。</p></section>
+<section id="notes" role="tabpanel" aria-labelledby="t-notes" tabindex="0" hidden><div class="prose">
+ <h2>收錄範圍</h2>
+ <p>共 52 筆學位（碩士 50、博士 2），合計 51 人，蔡維真的碩士與博士都由陳威戎指導。涵蓋 2005 年 2 月到宜大任教至今，最早 95、最晚 113 學年度畢業。</p><p>整理日期：2026-12-26。名單依公開資料整理，並非校方發布。</p>
+ <h2>資料缺口</h2><ul>
+ <li>93–101 學年度只有研究室頁面可查，可能漏列，外校共同指導也無法全面比對。93、94 學年度未見畢業生。</li>
+ <li>111、114 學年度查無紀錄，可能是論文尚未上架。115 學年度資料尚未發布。</li>
+ <li>95–101 學年度有 19 筆查不到論文題目，來源也未逐筆載明系所。</li>
+ <li>陳綉琪的題目僅見搜尋摘要，未能開啟原頁。</li>
+ <li>國家圖書館網站需要圖形驗證碼，無法核對即時總數。</li></ul>
+ <h2>待確認，未計入</h2><ul>
+ <li>江育同：研究室頁面列為博士班，與陳銘正共同指導，未見畢業紀錄。</li>
+ <li>陳明芯：曾列博士班一年級（休學），僅計入已完成的碩士。</li></ul>
+ <h2>師承與第二代</h2>
+ <p>陳威戎的博士學位來自台大醫學院生物化學暨分子生物學研究所，碩士來自台大農業化學研究所。兩者的指導教授都沒有查到公開佐證。</p>
+ <p>以 51 位學生姓名比對 102–114 學年度全國論文的指導教授欄，只出現領域不符的同名者，因此未列第二代。</p>
+ <h2>來源</h2><ul>
+ <li><a href="https://data.gov.tw/dataset/14024">國家圖書館博碩士論文開放資料</a>：102–114 學年度，32 筆</li>
+ <li><a href="https://bas.niu.edu.tw/p/404-1053-25252.php?Lang=zh-tw">宜大蛋白質體研究室頁面</a>（2019-08-13）：95–101 學年度，20 筆</li>
+ <li><a href="https://www.niu.edu.tw/p/412-1000-5905.php">校長簡歷</a>、<a href="https://www.niu.edu.tw/p/406-1000-58551,r43.php">就任新聞</a>、<a href="https://www.niu.edu.tw/p/406-1000-76479,r43.php">2026-11-26 校方新聞</a></li></ul>
+</div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><button id="x" type="button">關閉</button><div id="db"></div></dialog>
+<noscript>這個網頁需要 JavaScript。你仍可<a href="niu-president-students.csv">下載 CSV</a>。</noscript>
+<script src="data.js"></script><script src="app.js"></script></body></html>
